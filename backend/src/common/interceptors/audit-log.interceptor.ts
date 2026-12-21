@@ -13,8 +13,29 @@ import { PrismaService } from '../../prisma/prisma.service';
 
 type RequestWithUser = Request & { user?: AuthenticatedUser };
 
+const DATA_URL_HEADER_REGEX = /^data:([^;,]+);base64,(.+)$/;
+
+function summarizeDataUrl(value: string) {
+  const match = DATA_URL_HEADER_REGEX.exec(value);
+  if (!match) {
+    return { omitted: true, length: value.length };
+  }
+
+  const base64 = match[2];
+  const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
+  const bytes = Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+  return { omitted: true, mimeType: match[1], bytes };
+}
+
 function sanitize(value: unknown, key = ''): unknown {
   if (/password|token|secret|authorization/i.test(key)) return '[REDACTED]';
+  if (
+    typeof value === 'string' &&
+    value !== '' &&
+    (/dataUrl$/i.test(key) || DATA_URL_HEADER_REGEX.test(value))
+  ) {
+    return summarizeDataUrl(value);
+  }
   if (Array.isArray(value)) return value.map(item => sanitize(item));
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(
