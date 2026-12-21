@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, Role } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
@@ -26,8 +26,8 @@ async function main() {
 
   const adminUser = await prisma.user.upsert({
     where: { email },
-    update: { name, isActive: true },
-    create: { name, email, passwordHash, isActive: true },
+    update: { name, role: Role.ADMIN, isActive: true },
+    create: { name, email, passwordHash, role: Role.ADMIN, isActive: true },
   });
 
   const existingSettings = await prisma.companySettings.findFirst();
