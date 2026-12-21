@@ -104,6 +104,8 @@ export class ReportsService {
       where,
       include: { items: { orderBy: { position: 'asc' } } },
       orderBy: [{ reportDate: 'desc' }, { createdAt: 'desc' }],
+      take: query.limit ?? 100,
+      skip: query.offset ?? 0,
     });
 
     return rows.map((row) => this.mapReport(row));
@@ -229,11 +231,14 @@ export class ReportsService {
       );
     }
 
+    const suffix = '-COPIA';
+    const serviceOrder = `${existing.serviceOrder.slice(0, 80 - suffix.length)}${suffix}`;
+
     const copy = await this.prisma.rewindReport.create({
       data: {
         reportDate: parseIsoDate(),
         customer: existing.customer,
-        serviceOrder: `${existing.serviceOrder}-COPIA`,
+        serviceOrder,
         componentId: existing.componentId,
         photo1DataUrl: existing.photo1DataUrl,
         photo2DataUrl: existing.photo2DataUrl,

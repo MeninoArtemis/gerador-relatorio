@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, Matches } from 'class-validator';
+import { IsOptional, IsString, Matches, MaxLength } from 'class-validator';
 
 export class PeriodQueryDto {
   @ApiPropertyOptional({ example: '2026-12-01' })
@@ -15,5 +15,6 @@ export class PeriodQueryDto {
   @ApiPropertyOptional({ example: 'PEBD' })
   @IsOptional()
   @IsString()
+  @MaxLength(120)
   search?: string;
 }

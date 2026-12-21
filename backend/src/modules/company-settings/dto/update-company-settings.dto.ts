@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsSafeImageDataUrl } from '../../../common/validators/is-safe-image-data-url.validator';
 
 export class UpdateCompanySettingsDto {
   @ApiProperty({ example: '38.585.501/0001-87' })
@@ -42,5 +43,6 @@ export class UpdateCompanySettingsDto {
   @IsOptional()
   @IsString()
   @MaxLength(5_000_000)
+  @IsSafeImageDataUrl()
   logoDataUrl?: string | null;
 }

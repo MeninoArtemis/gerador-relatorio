@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsDateString, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
+import { IsDateString, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 
 export class AuditLogQueryDto {
   @IsOptional()
@@ -12,6 +12,8 @@ export class AuditLogQueryDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(50)
+  @IsIn(['users', 'reports', 'company-settings', 'backups', 'audit-logs'])
   entity?: string;
 
   @IsOptional()
