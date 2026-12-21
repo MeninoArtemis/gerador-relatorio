@@ -1,4 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
+import { Role } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { DomainException } from '../../common/exceptions/domain.exception';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -9,6 +10,7 @@ const USER_SELECT = {
   id: true,
   name: true,
   email: true,
+  role: true,
   isActive: true,
   createdAt: true,
   updatedAt: true,
@@ -42,6 +44,7 @@ export class UsersService {
         name: dto.name.trim(),
         email,
         passwordHash,
+        role: dto.role ?? Role.OPERATOR,
         isActive: true,
       },
       select: USER_SELECT,
@@ -55,7 +58,36 @@ export class UsersService {
         throw new DomainException(HttpStatus.NOT_FOUND, 'USER_NOT_FOUND', 'User not found.');
       }
 
-      const data: { name?: string; passwordHash?: string; isActive?: boolean } = {};
+      const nextIsActive = dto.isActive !== undefined ? dto.isActive : existing.isActive;
+      const nextRole = dto.role !== undefined ? dto.role : existing.role;
+      const isRemovingActiveAdmin =
+        existing.role === Role.ADMIN &&
+        existing.isActive &&
+        (!nextIsActive || nextRole !== Role.ADMIN);
+
+      if (isRemovingActiveAdmin) {
+        const otherActiveAdmins = await tx.user.count({
+          where: {
+            id: { not: id },
+            role: Role.ADMIN,
+            isActive: true,
+          },
+        });
+        if (otherActiveAdmins === 0) {
+          throw new DomainException(
+            HttpStatus.CONFLICT,
+            'LAST_ADMIN_PROTECTED',
+            'Cannot deactivate or demote the last active admin user.',
+          );
+        }
+      }
+
+      const data: {
+        name?: string;
+        passwordHash?: string;
+        isActive?: boolean;
+        role?: Role;
+      } = {};
       if (dto.name !== undefined) {
         data.name = dto.name.trim();
       }
@@ -64,6 +96,9 @@ export class UsersService {
       }
       if (dto.isActive !== undefined) {
         data.isActive = dto.isActive;
+      }
+      if (dto.role !== undefined) {
+        data.role = dto.role;
       }
 
       const updated = await tx.user.update({
