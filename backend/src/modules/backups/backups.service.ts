@@ -3,6 +3,7 @@ import { ReportStatus } from '@prisma/client';
 import { DomainException } from '../../common/exceptions/domain.exception';
 import { formatIsoDate, parseIsoDate, round2, toNum } from '../../common/utils/decimal.util';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ImportBackupDto } from './dto/import-backup.dto';
 
 export interface BackupPayload {
   schemaVersion: number;
@@ -81,7 +82,7 @@ export class BackupsService {
   }
 
   async importAll(
-    payload: BackupPayload,
+    payload: ImportBackupDto,
     userId?: string,
   ): Promise<{ importedReports: number; updatedCompanySettings: boolean }> {
     if (!payload || !Array.isArray(payload.reports)) {
