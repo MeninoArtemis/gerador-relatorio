@@ -1,0 +1,12 @@
+GERADOR DE RELATORIO DE REBOBINAMENTO - ELETROBOMBA
+
+Como usar
+1. Extraia o zip.
+2. De dois cliques em index.html (abre no Chrome, Edge ou Firefox). Nao precisa de internet nem instalacao.
+3. Preencha o formulario; o relatorio aparece ao lado e o total e somado sozinho.
+4. Clique em "Imprimir / Salvar PDF" e escolha "Salvar como PDF".
+
+Observacoes
+- Dados da empresa (CNPJ, endereco, telefone, logo) ficam salvos no navegador.
+- Confira o endereco no campo "Endereco" antes de usar.
+- Para trocar a logo, use o campo "Logo".
