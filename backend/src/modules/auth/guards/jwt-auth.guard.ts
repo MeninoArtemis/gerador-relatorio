@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, HttpStatus, Injectable } from '@nestjs/c
 import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from '@prisma/client';
 import { AuthenticatedUser } from '../../../common/decorators/current-user.decorator';
 import { IS_PUBLIC_KEY } from '../../../common/decorators/public.decorator';
 import { DomainException } from '../../../common/exceptions/domain.exception';
@@ -12,6 +13,7 @@ interface JwtPayload {
   sub: string;
   sid: string;
   email: string;
+  role?: Role;
 }
 
 @Injectable()
@@ -55,6 +57,7 @@ export class JwtAuthGuard implements CanActivate {
     try {
       payload = await this.jwtService.verifyAsync<JwtPayload>(token, {
         secret: resolveJwtSecret(this.configService),
+        algorithms: ['HS256'],
       });
     } catch {
       throw new DomainException(
@@ -95,6 +98,7 @@ export class JwtAuthGuard implements CanActivate {
       sessionId: session.id,
       email: session.user.email,
       name: session.user.name,
+      role: session.user.role,
     };
     request.user = authenticatedUser;
 

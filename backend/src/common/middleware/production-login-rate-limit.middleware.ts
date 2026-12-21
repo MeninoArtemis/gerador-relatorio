@@ -7,7 +7,9 @@ let requestsSinceCleanup = 0;
 
 export class ProductionLoginRateLimitMiddleware {
   static handle(req: Request, res: Response, next: NextFunction): void {
-    if (req.method !== 'POST' || req.path !== '/api/v1/auth/login') {
+    const rawPath = req.path || '';
+    const normalizedPath = rawPath.toLowerCase().replace(/\/+$/, '');
+    if (req.method !== 'POST' || normalizedPath !== '/api/v1/auth/login') {
       next();
       return;
     }
