@@ -29,8 +29,9 @@ model User {
 
   sessions        UserSession[]
   auditLogs       AuditLog[]
-  reports         RewindReport[]
-  companySettings CompanySettings[]
+  reports             RewindReport[]
+  companySettings     CompanySettings[]
+  motorWindingRecords MotorWindingRecord[]
 
   @@map("users")
 }
@@ -122,4 +123,46 @@ model RewindReportItem {
 
   @@index([reportId, position])
   @@map("rewind_report_items")
+}
+
+model MotorWindingRecord {
+  id                 String   @id @default(uuid()) @db.Uuid
+  serviceOrder       String   @map("service_order")
+  brand              String?
+  model              String?
+  cv                 String?
+  volts              String?
+  amperes            String?
+  rpm                String?
+  hz                 String?
+  insulation         String?
+  ip                 String?
+  es                 String?
+  coreLength         String?  @map("core_length")
+  coreDiameter       String?  @map("core_diameter")
+  slots              String?
+  noLoadAmp          String?  @map("no_load_amp")
+  pitch              String?
+  turns              String?
+  wire               String?
+  seriesConnection   String?  @map("series_connection")
+  parallelConnection String?  @map("parallel_connection")
+  terminals          String?
+  weightM            String?  @map("weight_m")
+  groupB             String?  @map("group_b")
+  coilsPerGroup      String?  @map("coils_per_group")
+  notes              String?
+  createdById        String?  @map("created_by_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([serviceOrder])
+  @@index([brand])
+  @@index([model])
+  @@index([cv])
+  @@index([rpm])
+  @@index([createdAt])
+  @@map("motor_winding_records")
 }
