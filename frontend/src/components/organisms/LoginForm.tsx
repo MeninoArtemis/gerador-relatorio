@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
-import { Button } from '@/components/atoms/Button';
-import { Icon } from '@/components/atoms/Icon';
-import { Input } from '@/components/atoms/Input';
-import { AlertCard } from '@/components/molecules/AlertCard';
-import { FormField } from '@/components/molecules/FormField';
-import { useLogin } from '@/features/auth/use-auth';
-import { translateApiError } from '@/lib/api-errors';
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { Button } from "@/components/atoms/Button";
+import { Icon } from "@/components/atoms/Icon";
+import { Input } from "@/components/atoms/Input";
+import { AlertCard } from "@/components/molecules/AlertCard";
+import { FormField } from "@/components/molecules/FormField";
+import { useLogin } from "@/features/auth/use-auth";
+import { translateApiError } from "@/lib/api-errors";
 
 export interface LoginFormProps {
   initialError?: string;
@@ -17,8 +17,8 @@ export interface LoginFormProps {
 export function LoginForm({ initialError }: LoginFormProps) {
   const router = useRouter();
   const loginMutation = useLogin();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [dismissedInitialError, setDismissedInitialError] = useState(false);
 
   const errorMessage = loginMutation.error
@@ -35,7 +35,7 @@ export function LoginForm({ initialError }: LoginFormProps) {
       { email: email.trim(), password },
       {
         onSuccess: () => {
-          router.replace('/reports/new');
+          router.replace("/reports/new");
           router.refresh();
         },
       },
@@ -52,7 +52,10 @@ export function LoginForm({ initialError }: LoginFormProps) {
           <h1 id="login-heading">Eletrobomba</h1>
         </div>
       </div>
-      <p>Entre com seu e-mail e senha para acessar os relatórios de rebobinamento.</p>
+      <p>
+        Entre com seu e-mail e senha para acessar os relatórios de
+        rebobinamento.
+      </p>
 
       {errorMessage ? (
         <AlertCard variant="danger" title={errorMessage} />
@@ -66,7 +69,7 @@ export function LoginForm({ initialError }: LoginFormProps) {
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="admin@eletrobomba.local"
+              placeholder="Digite seu e-mail"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               disabled={loginMutation.isPending}
@@ -82,6 +85,7 @@ export function LoginForm({ initialError }: LoginFormProps) {
               name="password"
               type="password"
               autoComplete="current-password"
+              placeholder="Digite sua senha"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               disabled={loginMutation.isPending}
@@ -95,7 +99,7 @@ export function LoginForm({ initialError }: LoginFormProps) {
           variant="primary"
           disabled={loginMutation.isPending}
         >
-          {loginMutation.isPending ? 'Conectando…' : 'Entrar'}
+          {loginMutation.isPending ? "Conectando…" : "Entrar"}
         </Button>
       </form>
     </section>
