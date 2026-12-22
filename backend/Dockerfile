@@ -15,12 +15,12 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-COPY package*.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/dist ./dist
+RUN chown node:node /app
+COPY --chown=node:node package*.json ./
+COPY --chown=node:node --from=builder /app/node_modules ./node_modules
+COPY --chown=node:node --from=builder /app/prisma ./prisma
+COPY --chown=node:node --from=builder /app/dist ./dist
 
-RUN chown -R node:node /app
 USER node
 
 EXPOSE 3001
