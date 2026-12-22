@@ -9,6 +9,7 @@ import { RolesGuard } from './modules/auth/guards/roles.guard';
 import { BackupsModule } from './modules/backups/backups.module';
 import { CompanySettingsModule } from './modules/company-settings/company-settings.module';
 import { HealthModule } from './modules/health/health.module';
+import { MotorsModule } from './modules/motors/motors.module';
 import { ReportsModule } from './modules/reports/reports.module';
 import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -22,6 +23,7 @@ import { PrismaModule } from './prisma/prisma.module';
     UsersModule,
     AuthModule,
     CompanySettingsModule,
+    MotorsModule,
     ReportsModule,
     BackupsModule,
   ],
