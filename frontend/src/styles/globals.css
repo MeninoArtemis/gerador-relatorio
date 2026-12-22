@@ -1429,3 +1429,68 @@ th.sortable.sorted .sort-ind { opacity: 1; }
     max-width: none !important;
   }
 }
+
+/* ===== Ficha de Bobinamento de Motores ===== */
+.motor-sheet {
+  padding: 24px 32px;
+}
+
+.motor-sheet-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 10px solid #4d8a55;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.motor-sheet-banner .lg {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.motor-sheet-banner .lg img,
+.motor-sheet-banner .lg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.motor-sheet-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.motor-sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.motor-sheet-table th,
+.motor-sheet-table td {
+  border: 1px solid #111;
+  padding: 5px 8px;
+  font-size: 13px;
+  height: 28px;
+  text-align: left;
+}
+
+.motor-sheet-table th {
+  width: 32%;
+  font-weight: 700;
+  background: #f8faf8;
+}
+
+.motor-sheet-obs {
+  font-size: 13px;
+  min-height: 70px;
+  white-space: pre-wrap;
+}
+
+.motor-sheet-obs strong {
+  display: block;
+  margin-bottom: 4px;
+}

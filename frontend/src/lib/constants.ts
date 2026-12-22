@@ -11,6 +11,7 @@ export const SESSION_MAX_AGE_SECONDS = 3600;
 export type TabKey =
   | 'reports/new'
   | 'reports'
+  | 'motors'
   | 'company'
   | 'backups'
   | 'audit-logs';
@@ -50,6 +51,13 @@ export const TABS: readonly TabDefinition[] = [
     href: '/reports',
     group: 'reports',
     icon: 'dashboard',
+  },
+  {
+    key: 'motors',
+    label: 'Histórico motores',
+    href: '/motors',
+    group: 'reports',
+    icon: 'production',
   },
   {
     key: 'company',
