@@ -127,3 +127,69 @@ export interface BackupPayload {
     }>;
   }>;
 }
+
+export interface MotorWindingRecord {
+  id: string;
+  serviceOrder: string;
+  brand: string | null;
+  model: string | null;
+  cv: string | null;
+  volts: string | null;
+  amperes: string | null;
+  rpm: string | null;
+  hz: string | null;
+  insulation: string | null;
+  ip: string | null;
+  es: string | null;
+  coreLength: string | null;
+  coreDiameter: string | null;
+  slots: string | null;
+  noLoadAmp: string | null;
+  pitch: string | null;
+  turns: string | null;
+  wire: string | null;
+  seriesConnection: string | null;
+  parallelConnection: string | null;
+  terminals: string | null;
+  weightM: string | null;
+  groupB: string | null;
+  coilsPerGroup: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SaveMotorInput {
+  serviceOrder: string;
+  brand?: string | null;
+  model?: string | null;
+  cv?: string | null;
+  volts?: string | null;
+  amperes?: string | null;
+  rpm?: string | null;
+  hz?: string | null;
+  insulation?: string | null;
+  ip?: string | null;
+  es?: string | null;
+  coreLength?: string | null;
+  coreDiameter?: string | null;
+  slots?: string | null;
+  noLoadAmp?: string | null;
+  pitch?: string | null;
+  turns?: string | null;
+  wire?: string | null;
+  seriesConnection?: string | null;
+  parallelConnection?: string | null;
+  terminals?: string | null;
+  weightM?: string | null;
+  groupB?: string | null;
+  coilsPerGroup?: string | null;
+  notes?: string | null;
+}
+
+export interface MotorFilters {
+  search?: string;
+  brand?: string;
+  cv?: string;
+  volts?: string;
+}
